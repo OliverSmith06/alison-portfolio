@@ -2,7 +2,7 @@ import BrowserWindow from './BrowserWindow'
 import './Hero.css'
 
 // Placeholder copy: replace with your own wording.
-const HEADING = 'I craft digital products & thoughtful interactions.'
+const HEADING = 'I craft products & interactions.'
 
 const CREDIT = {
   title: 'Graduate Computer Science Student',
