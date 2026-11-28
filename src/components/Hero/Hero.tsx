@@ -2,23 +2,23 @@ import BrowserWindow from './BrowserWindow'
 import './Hero.css'
 
 // Placeholder copy: replace with your own wording.
-const INTRO = {
-  heading: "Hi, I'm Alison.",
-  body: 'I design and build clean, thoughtful digital products, with a focus on clear interactions and the small details that make them feel right.',
-}
+const HEADING = 'I craft digital products & thoughtful interactions.'
 
-const CREDIT = 'Graduate Computer Science student at the University of Sydney (USYD).'
+const CREDIT = {
+  title: 'Graduate Computer Science Student',
+  subtitle: 'University of Sydney',
+}
 
 function Hero() {
   return (
     <section className="hero">
       <BrowserWindow>
-        <div className="hero__intro">
-          <h1 className="hero__heading">{INTRO.heading}</h1>
-          <p className="hero__body">{INTRO.body}</p>
-        </div>
+        <h1 className="hero__heading">{HEADING}</h1>
 
-        <p className="hero__credit">{CREDIT}</p>
+        <div className="hero__credit">
+          <p className="hero__credit-title">{CREDIT.title}</p>
+          <p className="hero__credit-subtitle">{CREDIT.subtitle}</p>
+        </div>
 
         <a className="hero__arrow" href="#next" aria-label="Scroll to next section">
           <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
