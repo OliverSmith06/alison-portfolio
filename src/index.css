@@ -7,21 +7,17 @@
 body {
   margin: 0;
   min-height: 100vh;
-  /* Metallic surface: a bright specular highlight radiating out from the top
-     centre, over a base gradient with faint banding to suggest brushed metal. */
+  /* Dark, metallic-feeling surface: a soft highlight radiating out from the
+     top centre over a near-black base. */
   background:
     radial-gradient(
-      ellipse 60% 45% at 50% 0%,
-      rgba(255, 255, 255, 0.85) 0%,
-      rgba(255, 255, 255, 0.35) 35%,
+      ellipse 50% 35% at 50% 0%,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0.02) 50%,
       rgba(255, 255, 255, 0) 100%
     ),
-    linear-gradient(
-      180deg,
-      #d9dde2 0%,
-      #9ea4ad 30%,
-      #6b727c 60%,
-      #3e434b 100%
-    );
+    linear-gradient(180deg, #1a1a1c 0%, #101012 100%);
+  background-color: #101012;
   background-attachment: fixed;
+  color: #f2f2f2;
 }
