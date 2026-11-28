@@ -1,0 +1,85 @@
+.navbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 40px;
+}
+
+/* Brand: name and title stacked on the left */
+.nav-brand {
+  display: flex;
+  flex-direction: column;
+  justify-self: start;
+  line-height: 1.2;
+}
+
+.nav-brand__name {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.nav-brand__title {
+  font-size: 0.8rem;
+  color: #8a8a90;
+}
+
+/* Tabs: pill in the centre */
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #2a2a2e;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.nav-tabs__tab {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #8a8a90;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.nav-tabs__tab:hover {
+  color: #f2f2f2;
+}
+
+.nav-tabs__tab.is-active {
+  background: #26262a;
+  color: #f2f2f2;
+}
+
+/* Outbound links on the right */
+.nav-links {
+  display: flex;
+  justify-self: end;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f2f2f2;
+  font-size: 0.9rem;
+  text-decoration: none;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+
+.nav-links__link:hover {
+  opacity: 1;
+}
+
+.nav-links__arrow {
+  flex-shrink: 0;
+}

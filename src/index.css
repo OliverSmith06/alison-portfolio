@@ -1,23 +1,37 @@
 :root {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
-  color-scheme: light dark;
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  /* Dark, metallic-feeling surface: a soft highlight radiating out from the
-     top centre over a near-black base. */
+  background: #101012;
+  color: #f2f2f2;
+}
+
+/* Page wrapper. The shine is an absolutely positioned layer inside it, so it
+   sits at the top of the page and scrolls with the content (not fixed to the
+   viewport). */
+.page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
     radial-gradient(
-      ellipse 50% 35% at 50% 0%,
+      ellipse 800px 500px at 50% 0%,
       rgba(255, 255, 255, 0.07) 0%,
       rgba(255, 255, 255, 0.02) 50%,
       rgba(255, 255, 255, 0) 100%
     ),
     linear-gradient(180deg, #1a1a1c 0%, #101012 100%);
-  background-color: #101012;
-  background-attachment: fixed;
-  color: #f2f2f2;
 }
