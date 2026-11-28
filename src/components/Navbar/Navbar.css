@@ -30,8 +30,8 @@
   position: relative;
   display: flex;
   gap: 4px;
-  padding: 4px;
-  border: 1px solid #2a2a2e;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.03);
 }
@@ -39,8 +39,8 @@
 /* Sliding pill behind the active tab */
 .nav-tabs__indicator {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
+  top: 6px;
+  bottom: 6px;
   left: 0;
   border-radius: 999px;
   background: #3d3d44;
