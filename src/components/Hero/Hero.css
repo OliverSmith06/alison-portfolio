@@ -4,66 +4,24 @@
   padding: 24px 40px 80px;
 }
 
-/* Window frame */
+/* Window frame: the cut-out PNG as a nine-slice border image. The slices
+   (in source pixels) keep the title bar, dots, plus and corners intact; the
+   edges and bottom stretch. The window body is transparent, so the page
+   background shows through. */
 .browser-window {
   position: relative;
+  box-sizing: border-box;
   width: 100%;
   max-width: 1100px;
   min-height: 62vh;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  overflow: hidden;
-  background: #0d0d0f;
-  box-shadow:
-    0 30px 80px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-/* Metallic title bar, matching the sheen of the reference image */
-.browser-window__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 40px;
-  padding: 0 14px;
-  background: linear-gradient(
-    180deg,
-    #5c5f66 0%,
-    #3e4046 50%,
-    #2c2e33 100%
-  );
-  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
-}
-
-.browser-window__dots {
-  display: flex;
-  gap: 8px;
-}
-
-.dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-}
-
-.dot--red {
-  background: #ff5f57;
-}
-
-.dot--yellow {
-  background: #febc2e;
-}
-
-.dot--green {
-  background: #28c840;
-}
-
-.browser-window__plus {
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 1.1rem;
-  line-height: 1;
+  border-style: solid;
+  border-width: 84px 80px 40px 40px;
+  border-image-source: url('../../assets/browser-window.png');
+  border-image-slice: 90 110 60 60;
+  border-image-width: 84px 80px 40px 40px;
+  border-image-repeat: stretch;
 }
 
 .browser-window__content {
@@ -71,7 +29,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 56px 56px 0;
+  padding: 56px 40px 0;
 }
 
 /* Hero heading, top left, with a soft white glow */
@@ -141,6 +99,6 @@
   }
 
   .browser-window__content {
-    padding: 36px 24px 0;
+    padding: 28px 20px 0;
   }
 }
