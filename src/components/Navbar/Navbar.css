@@ -15,12 +15,15 @@
 }
 
 .nav-brand__name {
-  font-size: 1rem;
-  font-weight: 600;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 1.9rem;
+  font-style: italic;
+  letter-spacing: -0.01em;
 }
 
 .nav-brand__title {
-  font-size: 0.8rem;
+  margin-top: 2px;
+  font-size: 0.85rem;
   color: #8a8a90;
 }
 
@@ -51,8 +54,11 @@
 }
 
 .nav-tabs__tab.is-active {
-  background: #26262a;
-  color: #f2f2f2;
+  background: #3d3d44;
+  color: #ffffff;
+  box-shadow:
+    0 0 12px rgba(255, 255, 255, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 /* Outbound links on the right */
@@ -70,9 +76,10 @@
   align-items: center;
   gap: 6px;
   color: #f2f2f2;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
   text-decoration: none;
-  opacity: 0.9;
+  opacity: 0.95;
   transition: opacity 0.2s;
 }
 
