@@ -1,0 +1,144 @@
+.hero {
+  display: flex;
+  justify-content: center;
+  padding: 24px 40px 80px;
+}
+
+/* Window frame */
+.browser-window {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  min-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0d0d0f;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Metallic title bar, matching the sheen of the reference image */
+.browser-window__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 14px;
+  background: linear-gradient(
+    180deg,
+    #5c5f66 0%,
+    #3e4046 50%,
+    #2c2e33 100%
+  );
+  border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+.browser-window__dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.dot--red {
+  background: #ff5f57;
+}
+
+.dot--yellow {
+  background: #febc2e;
+}
+
+.dot--green {
+  background: #28c840;
+}
+
+.browser-window__plus {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.browser-window__content {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 56px 56px 0;
+}
+
+/* Intro blurb, top left */
+.hero__intro {
+  max-width: 520px;
+}
+
+.hero__heading {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.hero__body {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #a4a4ab;
+}
+
+/* Credit line, bottom right */
+.hero__credit {
+  align-self: flex-end;
+  max-width: 320px;
+  margin: auto 0 0;
+  padding: 40px 0 72px;
+  text-align: right;
+  font-size: 0.95rem;
+  color: #8a8a90;
+}
+
+/* Pulsing down arrow, centred at the bottom of the window */
+.hero__arrow {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #f2f2f2;
+  animation: arrow-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes arrow-pulse {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate(-50%, 8px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__arrow {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 16px 16px 60px;
+  }
+
+  .browser-window__content {
+    padding: 36px 24px 0;
+  }
+}
