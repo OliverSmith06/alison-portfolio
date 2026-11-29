@@ -4,38 +4,45 @@
   padding: 24px 40px 80px;
 }
 
-/* Window frame: the cut-out PNG as a nine-slice border image. The slices
-   (in source pixels) keep the title bar, dots, plus and corners intact; the
-   edges and bottom stretch. The window body is transparent, so the page
-   background shows through. */
+/* Desktop: a fixed-size window. Nothing scales with the window; the title bar
+   image is set to the window's width and the content is placed absolutely. */
 .browser-window {
   position: relative;
-  box-sizing: border-box;
+  width: 1100px;
+  height: 640px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: #0c0c0e;
+  box-shadow:
+    0 0 40px rgba(255, 255, 255, 0.1),
+    0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.browser-window__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  max-width: 1100px;
-  min-height: 62vh;
-  display: flex;
-  flex-direction: column;
-  border-style: solid;
-  border-width: 84px 80px 40px 40px;
-  border-image-source: url('../../assets/browser-window.png');
-  border-image-slice: 90 110 60 60;
-  border-image-width: 84px 80px 40px 40px;
-  border-image-repeat: stretch;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
 }
 
 .browser-window__content {
-  position: relative;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 80px 72px 0;
+  position: absolute;
+  inset: 0;
 }
 
 /* Hero heading, top left, with a soft white glow */
 .hero__heading {
+  position: absolute;
+  top: 120px;
+  left: 72px;
+  right: 72px;
   margin: 0;
-  font-size: clamp(3rem, 7vw, 6rem);
+  font-size: 6rem;
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.02;
@@ -45,9 +52,10 @@
 
 /* Credit, bottom right */
 .hero__credit {
-  align-self: flex-end;
-  margin: auto 0 0;
-  padding: 40px 0 72px;
+  position: absolute;
+  right: 72px;
+  bottom: 96px;
+  margin: 0;
   text-align: right;
 }
 
@@ -68,7 +76,7 @@
 /* Pulsing down arrow, centred at the bottom of the window */
 .hero__arrow {
   position: absolute;
-  bottom: 16px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
   color: #f2f2f2;
@@ -93,12 +101,40 @@
   }
 }
 
-@media (max-width: 640px) {
+/* Mobile fallback: when the fixed window doesn't fit (under 1180px wide),
+   drop the frame and stack the text in normal flow. */
+@media (max-width: 1179px) {
   .hero {
-    padding: 16px 16px 60px;
+    padding: 16px 20px 60px;
+  }
+
+  .browser-window {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .browser-window__bar,
+  .hero__arrow {
+    display: none;
   }
 
   .browser-window__content {
-    padding: 28px 20px 0;
+    position: static;
+  }
+
+  .hero__heading {
+    position: static;
+    font-size: clamp(2.5rem, 9vw, 3.75rem);
+    margin: 24px 0 40px;
+  }
+
+  .hero__credit {
+    position: static;
+    text-align: left;
   }
 }
