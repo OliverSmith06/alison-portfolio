@@ -4,16 +4,26 @@
   padding: 24px 40px 80px;
 }
 
-/* Desktop: a fixed-width window. The frame image sets the height from its own
-   proportions (1100px wide), and the content is placed absolutely inside it. */
+/* Desktop: a fixed-size window. Nothing scales with the window; the title bar
+   image is set to the window's width and the content is placed absolutely. */
 .browser-window {
   position: relative;
   width: 1100px;
+  height: 640px;
   flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: #0c0c0e;
+  box-shadow:
+    0 0 40px rgba(255, 255, 255, 0.1),
+    0 30px 80px rgba(0, 0, 0, 0.6);
 }
 
-.browser-window__frame {
-  display: block;
+.browser-window__bar {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: auto;
   pointer-events: none;
@@ -28,7 +38,7 @@
 /* Hero heading, top left, with a soft white glow */
 .hero__heading {
   position: absolute;
-  top: 170px;
+  top: 120px;
   left: 72px;
   right: 72px;
   margin: 0;
@@ -100,9 +110,15 @@
 
   .browser-window {
     width: 100%;
+    height: auto;
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
   }
 
-  .browser-window__frame,
+  .browser-window__bar,
   .hero__arrow {
     display: none;
   }
